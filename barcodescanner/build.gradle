@@ -1,14 +1,16 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 32
-    buildToolsVersion "26.0.3"
+    compileSdkVersion 35
+    buildToolsVersion "35.0.0"
+
+    namespace 'barcodescanner.xservices.nl.barcodescanner'
 
     defaultConfig {
         minSdkVersion 15
-        targetSdkVersion 32
-        versionCode 1
-        versionName "1.0"
+        targetSdkVersion 35
+        versionCode 3
+        versionName "3.6.0"
     }
     buildTypes {
         release {
@@ -19,9 +21,17 @@ android {
     lintOptions {
         abortOnError false
     }
+
+    // Enable 16KB page size support
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'com.android.support:appcompat-v7:28.0.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
 }
